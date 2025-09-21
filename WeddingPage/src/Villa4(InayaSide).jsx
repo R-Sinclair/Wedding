@@ -1,0 +1,407 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import A from './Villa4/1.jpeg';
+import B from './Villa4/2.jpeg'
+import C from './Villa4/3.jpeg';
+import D from './Villa4/4.jpeg'
+import E from './Villa4/5.jpeg';
+import F from './Villa4/6.jpeg'
+import G from './Villa4/7.jpeg';
+import H from './Villa4/8.jpeg'
+import I from './Villa4/9.jpeg';
+import J from './Villa4/10.jpeg'
+import K from './Villa4/11.jpeg';
+import L from './Villa4/12.jpeg'
+import M from './Villa4/13.jpeg';
+import N from './Villa4/14.jpeg'
+import O from './Villa4/15.jpeg';
+import P from './Villa4/16.jpeg'
+
+import { 
+  Heart, 
+  MapPin, 
+  Users, 
+  Bed, 
+  Bath, 
+  Waves, 
+  ChefHat,
+  Car,
+  Home,
+  Star
+ 
+} from "lucide-react";
+
+function Villa4() {
+  const villaImages = [
+     A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P// Villa exterior
+  ]
+
+  
+
+  return (
+    <div className="min-h-screen ">
+      {/* Custom Styles */}
+      <style>{`
+        * {
+          box-sizing: border-box;
+        }
+        
+        html, body {
+         font-family: Garamond, serif;
+         color: rgba(95, 111, 87, 0.8);
+          margin: 0;
+          padding: 0;
+          overflow-x: hidden;
+          scroll-behavior: smooth;
+        }
+        
+        .fixed-nav {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          z-index: 9999;
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .responsive-container {
+          width: 100%;
+          max-width: 100vw;
+          margin: 0 auto;
+          padding: 0 clamp(1rem, 5vw, 3rem);
+        }
+        
+        .section-spacing {
+          padding: clamp(3rem, 8vw, 5rem) 0;
+        }
+        
+        .card {
+          background: white;
+          border-radius: 0.75rem;
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          padding: clamp(1.5rem, 4vw, 2rem);
+          width: 100%;
+          margin: 0 auto;
+        }
+        
+        .gallery-container {
+          position: relative;
+          width: 100%;
+          margin: 0 auto;
+        }
+        
+        .gallery-image {
+          width: 100%;
+          height: clamp(20rem, 60vh, 32rem);
+          object-fit: cover;
+        }
+        
+      
+        
+        .gallery-button:hover {
+          background: rgba(255, 255, 255, 1);
+          transform: translateY(-50%) scale(1.1);
+        }
+        
+        .gallery-button-left {
+          left: clamp(0.5rem, 2vw, 1rem);
+        }
+        
+        .gallery-button-right {
+          right: clamp(0.5rem, 2vw, 1rem);
+        }
+        
+        .text-rose-600 {
+          color:rgba(95, 111, 87, 0.8);
+        }
+        
+        .text-rose-500 {
+          color: rgba(95, 111, 87, 0.8);
+        }
+        .text-gray-800{
+           color: rgba(95, 111, 87, 0.8)
+           }
+
+            .text-gray-700{
+           color: rgba(95, 111, 87, 0.8)
+           }
+        
+        .bg-rose-600 {
+          background-color: #rgba(95, 111, 87, 0.8);
+        }
+        
+        .hover-bg-rose-700:hover {
+          background-color: rgba(95, 111, 87, 0.8);
+        }
+        
+        .bg-gradient-rose {
+          background: linear-gradient(135deg, #ffffffff, #ffffffff);
+        }
+        
+        .bg-gradient-gold {
+          background: linear-gradient(135deg, #ffffffff, #ffffffff);
+        }
+        
+        .bg-gradient-moroccan {
+          background: linear-gradient(135deg, #8B4513, #CD853F, #F4A460);
+        }
+        
+        .feature-icon {
+          background: linear-gradient(135deg, #ffffffff, #ffffffff);
+          border-radius: 50%;
+          padding: 1rem;
+          display: inline-flex;
+          margin-bottom: 1rem;
+        }
+        
+    
+        
+         .luxury-badge {
+          background: linear-gradient(135deg, rgba(106, 165, 77, 0.8), rgba(95, 111, 87, 0.8));
+          color: white;
+          padding: 0.5rem 1rem;
+          border-radius: 2rem;
+          font-weight: 600;
+          display: inline-block;
+          margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+          .mobile-nav-hidden {
+            display: none;
+          }
+        }
+      `}</style>
+
+      {/* Navigation */}
+      <nav 
+        className="fixed-nav" 
+        style={{ backgroundColor: "rgba(255, 255, 255, 0.9)" }} 
+      > 
+        <div className="responsive-container"> 
+          <div className="flex justify-between items-center py-4"> 
+            {/* Left side */} 
+            <div className="text-2xl font-serif text-rose-600"> 
+              Inaya & Reuben
+            </div> 
+   
+            {/* Center (Home link) */} 
+            <div className="absolute left-1/2 transform -translate-x-1/2"> 
+              <Link 
+                              to="/" 
+                              className="text-gray-700 hover:text-gray-600 transition-colors font-medium text-lg"
+                            > 
+                              Home 
+                            </Link> 
+            </div> 
+   
+            {/* Right side */} 
+            <div className="hidden md:flex space-x-8 mobile-nav-hidden"> 
+              <a href="#Accommodation" className="text-gray-700 hover:text-gray-600 transition-colors text-lg">
+                Accommodation
+              </a>
+            </div> 
+          </div> 
+        </div> 
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-24 pb-12 bg-gradient-rose">
+        <div className="responsive-container">
+          <div className="text-center mb-8">
+            <div className="luxury-badge mb-4">
+              <Star className="inline w-5 h-5 mr-2" />
+              LUXURY VILLA
+            </div>
+            <h1 className="text-4xl md:text-6xl font-serif text-rose-600 mb-4">
+              6 Bedroom Villa
+            </h1>
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto mb-6">
+              Located 25mins from the City Centre, this villa offers 
+              hotel level services with Moroccan hospitality
+            </p>
+            <div className="flex items-center justify-center mt-4 text-gray-600">
+              <MapPin className="w-5 h-5 mr-2 text-rose-500" />
+              <span>25 minutes from Marrakech City Centre</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+     <section className="section-spacing">
+        <div className="responsive-container">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {villaImages.map((img, idx) => (
+              <img 
+                key={idx}
+                src={img}
+                alt={`Villa ${idx + 1}`}
+                className="w-full h-64 object-cover rounded-lg shadow-md hover:scale-105 transition-transform"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Villa Details */}
+      <section id = "Accommodation" className="section-spacing ">
+        <div className="responsive-container">
+          <div className="max-w-6xl mx-auto">
+            {/* About Section */}
+            <div className="card mb-12">
+              <h2 className="text-3xl font-serif text-rose-600 mb-6">About This Luxury Villa</h2>
+              <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                A beautiful garden with its own heated pool allows for you to relax and 
+                enjoy your stay in the exotic city of Marrakech. 
+                This gorgeous villa combines modern luxury with authentic Moroccan hospitality.
+              </p>
+              <div className="grid md:grid-cols-3 gap-4 mt-6">
+                <div className="flex items-center text-gray-600">
+                  <Users className="w-5 h-5 mr-2 text-rose-500" />
+                  <span>Up to 12 guests</span>
+                </div>
+                <div className="flex items-center text-gray-600">
+                  <Bed className="w-5 h-5 mr-2 text-rose-500" />
+                  <span>6 En-suite bedrooms</span>
+                </div>
+                <div className="flex items-center text-gray-600">
+                  <MapPin className="w-5 h-5 mr-2 text-rose-500" />
+                  <span>Private entrance</span>
+                </div>
+              </div>
+            </div>
+               <div><h1 className="text-3xl mb-12 text-center text-green font-serif"></h1></div>
+
+
+            {/* Key Features Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              <div className="text-center">
+                <div className="feature-icon mx-auto">
+                  <Bed className="w-8 h-8 text-rose-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">6 En-suite Bedrooms</h3>
+                <p className="text-gray-600">Gorgeous bedrooms with private bathrooms</p>
+              </div>
+
+              <div className="text-center">
+                <div className="feature-icon mx-auto">
+                  <Home className="w-8 h-8 text-rose-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Modern Design</h3>
+                <p className="text-gray-600">Contemporary luxury throughout</p>
+              </div>
+
+              <div className="text-center">
+                <div className="feature-icon mx-auto">
+                  <Users className="w-8 h-8 text-rose-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Large Living Area</h3>
+                <p className="text-gray-600">Amazing living spaces for relaxation</p>
+              </div>
+
+              <div className="text-center">
+                <div className="feature-icon mx-auto">
+                  <ChefHat className="w-8 h-8 text-rose-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Fully Equipped Kitchen</h3>
+                <p className="text-gray-600">Professional cooking facilities</p>
+              </div>
+
+              <div className="text-center">
+                <div className="feature-icon mx-auto">
+                  <Waves className="w-8 h-8 text-rose-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Outdoor Swimming Pool</h3>
+                <p className="text-gray-600">Can be heated for year-round enjoyment</p>
+              </div>
+
+              <div className="text-center">
+                <div className="feature-icon mx-auto">
+                  <Car className="w-8 h-8 text-rose-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">Private Entrance</h3>
+                <p className="text-gray-600">Exclusive access and privacy</p>
+              </div>
+            </div>
+
+            {/* Incredible Outdoor Space */}
+            <div className="card mb-12 bg-gradient-gold">
+              <h3 className="text-3xl font-serif text-gray-800 mb-6 text-center">
+                Incredible Outdoor Space
+              </h3>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center">
+                  <Waves className="w-12 h-12 mx-auto mb-3 text-gray-700" />
+                  <h4 className="font-semibold text-gray-800 mb-1">Heated Pool</h4>
+                  <p className="text-sm text-gray-600">Beautiful outdoor swimming pool</p>
+                </div>
+                <div className="text-center">
+                  <Home className="w-12 h-12 mx-auto mb-3 text-gray-700" />
+                  <h4 className="font-semibold text-gray-800 mb-1">Lush Garden</h4>
+                  <p className="text-sm text-gray-600">Beautifully landscaped gardens</p>
+                </div>
+                <div className="text-center">
+                  <Star className="w-12 h-12 mx-auto mb-3 text-gray-700" />
+                  <h4 className="font-semibold text-gray-800 mb-1">Outdoor Dining</h4>
+                  <p className="text-sm text-gray-600">Perfect for al fresco meals</p>
+                </div>
+              </div>
+            </div>
+               <div><h1 className="text-3xl mb-12 text-center text-green font-serif"></h1></div>
+
+
+            {/* Services & Amenities */}
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+              <div className="card">
+                <h3 className="text-2xl font-serif text-rose-500 mb-6">Accommodation Details</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-center">
+                    <Bed className="w-5 h-5 mr-3 text-rose-500" />
+                    <span>6 En-suite Bedrooms</span>
+                  </li>
+                  <li className="flex items-center">
+                    <Bath className="w-5 h-5 mr-3 text-rose-500" />
+                    <span>Modern Design Bathrooms</span>
+                  </li>
+                  <li className="flex items-center">
+                    <Users className="w-5 h-5 mr-3 text-rose-500" />
+                    <span>Large Living Areas</span>
+                  </li>
+                  <li className="flex items-center">
+                    <ChefHat className="w-5 h-5 mr-3 text-rose-500" />
+                    <span>Fully Equipped Kitchen</span>
+                  </li>
+                  <li className="flex items-center">
+                    <Car className="w-5 h-5 mr-3 text-rose-500" />
+                    <span>Private Entrance</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="card">
+                <h3 className="text-2xl font-serif text-rose-500 mb-6">Included Services</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-center">
+                    <Users className="w-5 h-5 mr-3 text-rose-500" />
+                    <span>Cook Service</span>
+                  </li>
+                  <li className="flex items-center">
+                    <Waves className="w-5 h-5 mr-3 text-rose-500" />
+                    <span>Pool Maintenance</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+           
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default Villa4;
+

@@ -1,0 +1,144 @@
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import React, { useRef } from "react";
+import { Heart } from "lucide-react"; // ✅ add this import for Heart icon
+
+function VillaCR() {
+  const usernameRef = useRef();
+  const passwordRef = useRef();
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const username = usernameRef.current.value.trim();
+    const password = passwordRef.current.value.trim();
+
+    if ((username === "Villa2" || username === "villa2") && password === "password") {
+      setTimeout(() => navigate("/Villa2"), 1000);
+    } else if ((username === "Villa3" || username === "villa3") && password === "password") {
+      setTimeout(() => navigate("/Villa3"), 1000);
+    } else if ((username === "Villa4" || username === "villa4") && password === "password") {
+      setTimeout(() => navigate("/Villa4"), 1000);
+    } else {
+      toast.warning("Invalid username or password");
+    }
+  };
+
+  return (
+    <div>
+      {/* Navigation */}
+     <nav
+  className="fixed-nav"
+  style={{ backgroundColor: "rgba(255, 255, 255, 0.9)" }}
+>
+  <div className="responsive-container">
+    <div className="flex justify-between items-center py-4">
+      {/* Left side */}
+      <div className="text-2xl font-serif text-green">
+        <div className="inline w-6 h-6 mr-2" />
+        Inaya & Reuben
+      </div>
+
+      {/* Center (Home link) */}
+      <div className="absolute left-1/2 transform -translate-x-1/2">
+        <Link
+          to="/"
+          className="text-gray-700 hover:text-rose-600 transition-colors"
+        >
+          Home
+        </Link>
+      </div>
+
+      {/* Right side (empty for now, can add more links) */}
+      <div className="hidden md:flex space-x-8 mobile-nav-hidden">
+        {/* Example for later: <Link to="/VillaCR" className="text-gray-700 hover:text-rose-600 transition-colors">Villas</Link> */}
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+      {/* Login Form */}
+      <div style={styles.container}>
+        <form onSubmit={handleSubmit} style={styles.form}>
+          <h2 style={styles.heading}>Login</h2>
+          <div style={styles.field}>
+            <label htmlFor="text" style={styles.label}>
+              Username:
+            </label>
+            <input
+              type="text"
+              id="text"
+              ref={usernameRef}
+              required
+              style={styles.input}
+            />
+          </div>
+          <div style={styles.field}>
+            <label htmlFor="password" style={styles.label}>
+              Password:
+            </label>
+            <input
+              type="password"
+              id="password"
+              ref={passwordRef}
+              required
+              style={styles.input}
+            />
+          </div>
+          <button type="submit" style={styles.button}>
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+// Inline styles (can be replaced with Tailwind classes)
+const styles = {
+  container: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    minHeight: "100vh",
+    backgroundColor: "#f9f9f9",
+  },
+  form: {
+    backgroundColor: "white",
+    padding: "2rem",
+    borderRadius: "8px",
+    boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+    width: "300px",
+  },
+  heading: {
+    marginBottom: "1rem",
+    textAlign: "center",
+  },
+  field: {
+    marginBottom: "1rem",
+  },
+  label: {
+    display: "block",
+    marginBottom: "0.5rem",
+  },
+  input: {
+    width: "100%",
+    padding: "0.5rem",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  button: {
+    width: "100%",
+    padding: "0.75rem",
+    backgroundColor: "rgba(95, 111, 87, 0.8)",
+    color: "white",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+};
+
+export default VillaCR;
