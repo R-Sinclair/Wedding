@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import { Link } from 'react-router-dom';
 import React, { useState, useRef } from 'react';
 import axios from 'axios';
-import { Heart, Calendar, MapPin, Mail, Phone, Camera, Users, Gift } from 'lucide-react';
+import { Heart, Calendar, MapPin, Mail, Phone, Camera, Users, Gift ,Menu,X} from 'lucide-react';
 
 const WeddingWebsite = () => {
   
@@ -21,6 +21,7 @@ const WeddingWebsite = () => {
     'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&h=600&fit=crop',
     'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&h=600&fit=crop'
   ];
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -40,7 +41,7 @@ const WeddingWebsite = () => {
     };
 
     try {
-      const response = await axios.post(`http://localhost:8081/Wedding/AddUsers`, data);
+      const response = await axios.post(`https://check.yourinvited.info/Wedding/AddUsers`, data);
       if (response.status === 200 || response.status === 201) {
         toast.success("Information sent successfully!");
           const emailData = {
@@ -50,9 +51,10 @@ const WeddingWebsite = () => {
         name: nameRef.current.value,
         diet: dietRef.current.value
       };
-
-      axios.post('http://localhost:8081/email/send', emailData);
-        // Clear form after successful submission
+if (attendingRef.current.value === "yes"){
+      axios.post('https://check.yourinvited.info/email/send', emailData);
+      }else {axios.post('https://check.yourinvited.info/email/noSend', emailData);}
+       // Clear form after successful submission
         nameRef.current.value = '';
         emailRef.current.value = '';
         attendingRef.current.value = '';
@@ -80,11 +82,11 @@ const WeddingWebsite = () => {
   };
 
   const airlines = [
-{ name: 'Royal Air Maroc', details: 'Direct flights from London Heathrow, Gatwick, and Stansted to Casablanca, Marrakesh, and Agadir.', link: 'https://www.royalairmaroc.com/en/flights-to-morocco?utm_source=chatgpt.com' },
-{ name: 'British Airways', details: 'Flights from London Gatwick to Marrakesh, Agadir, and Rabat.', link: 'https://www.britishairways.com/content/flights/morocco?utm_source=chatgpt.com' },
-{ name: 'EasyJet', details: 'Budget-friendly flights from London Gatwick, Manchester, and Liverpool to Marrakesh, Agadir, and Essaouira.', link: 'https://www.easyjet.com/en/cheap-flights/morocco?utm_source=chatgpt.com' },
-{ name: 'Jet2', details: 'Seasonal flights from regional UK airports to Marrakesh and Agadir.', link: 'https://www.thescottishsun.co.uk/travel/14288692/jet2-new-winter-sun-routes-regional-uk-airports/?utm_source=chatgpt.com' },
-{ name: 'Ryanair', details: 'Low-cost flights from London Stansted to Casablanca.', link: 'https://www.thesun.co.uk/travel/33476551/new-uk-flights-african-city/?utm_source=chatgpt.com' },
+{ name: 'Royal Air Maroc', details: 'Direct flights from London Heathrow, Gatwick, and Stansted to Marrakesh.', link: 'https://www.royalairmaroc.com/en/flights-to-morocco?utm_source=chatgpt.com' },
+{ name: 'British Airways', details: 'Flights from London Gatwick to Marrakesh.', link: 'https://www.britishairways.com/content/flights/morocco?utm_source=chatgpt.com' },
+{ name: 'EasyJet', details: 'Budget-friendly flights from London Gatwick, Manchester, and Liverpool to Marrakesh.', link: 'https://www.easyjet.com/en/cheap-flights/morocco?utm_source=chatgpt.com' },
+{ name: 'Jet2', details: 'Seasonal flights from regional UK airports to Marrakesh.', link: 'https://www.thescottishsun.co.uk/travel/14288692/jet2-new-winter-sun-routes-regional-uk-airports/?utm_source=chatgpt.com' },
+{ name: 'Ryanair', details: 'Low-cost flights from London Stansted to Marrakesh.', link: 'https://www.thesun.co.uk/travel/33476551/new-uk-flights-african-city/?utm_source=chatgpt.com' },
 ];
 
 
@@ -117,7 +119,7 @@ const airports = [
         
         html, body {
          font-family: 'Cormorant Garamond, serif';
-         color: rgba(95, 111, 87, 0.8);
+         color: #5f6f57cc;
           margin: 0;
           padding: 0;
           overflow-x: hidden;
@@ -301,26 +303,47 @@ const airports = [
       `}</style>
 
       {/* Navigation */}
-      <nav className="fixed-nav" style={{backgroundColor: 'rgba(255, 255, 255, 1)'}}>
-        <div className="responsive-container">
-          <div className="flex justify-between items-center py-4">
-            <div className="text-2xl font-serif text-green">
-              <div className="inline w-6 h-6 mr-2" />
-              Inaya & Reuben
-            </div>
-            <div className="hidden md:flex space-x-8 mobile-nav-hidden">
-              <a href="#home" className="text-green hover:text-gray-500 transition-colors">Home</a>
-              <a href="#Events" className="text-green hover:text-gray-500 transition-colors">Events</a>
-              <a href="#Details" className="text-green hover:text-gray-500 transition-colors">Details</a>
-              <a href="#Flights" className="text-green hover:text-gray-500 transition-colors">Flights</a>
-              <a href="#rsvp" className="text-green hover:text-gray-500 transition-colors">RSVP</a>
-              <Link  to="/Venue"  className="text-green hover:text-gray-500 transition-colors"> Venue</Link>
-<Link  to="/VillaCR"  className="text-green hover:text-gray-500 transition-colors"> Villas</Link>
-<Link  to="/Hotels"  className="text-green hover:text-gray-500 transition-colors"> Hotels</Link>
+       <nav className="fixed-nav bg-white">
+      <div className="responsive-container">
+        <div className="flex justify-between items-center py-4">
+          <div className="text-2xl font-serif text-green">Inaya & Reuben</div>
+
+          {/* Mobile menu button */}
+          <button 
+            className="md:hidden text-green"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
+          </button>
+
+          {/* Links */}
+          <div className="hidden md:flex space-x-8">
+            <a href="#home" className="text-green hover:text-gray-500">Home</a>
+            <a href="#Events" className="text-green hover:text-gray-500">Events</a>
+            <a href="#Details" className="text-green hover:text-gray-500">Details</a>
+            <a href="#Flights" className="text-green hover:text-gray-500">Flights</a>
+            <a href="#rsvp" className="text-green hover:text-gray-500">RSVP</a>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
           </div>
-    </div>
-  </div>
-</nav>
+        </div>
+
+        {/* Mobile dropdown */}
+        {isOpen && (
+          <div className="flex flex-col space-y-4 mt-2 md:hidden">
+            <a href="#home" className="text-green hover:text-gray-500">Home</a>
+            <a href="#Events" className="text-green hover:text-gray-500">Events</a>
+            <a href="#Details" className="text-green hover:text-gray-500">Details</a>
+            <a href="#Flights" className="text-green hover:text-gray-500">Flights</a>
+            <a href="#rsvp" className="text-green hover:text-gray-500">RSVP</a>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+          </div>
+        )}
+      </div>
+    </nav>
       {/* Hero Section */}
       <section 
   id="home" 
@@ -560,58 +583,67 @@ const airports = [
       </section>
 
       {/* flights Section */}
-      <section id = "Flights">
-  <div><h1 className="text-2xl mb-10 text-center text-green font-serif"></h1></div>
-  
-  <h1 className="text-2xl mb-10 text-center text-green font-serif">Flights to Morocco</h1>
+        <div><h1 className="text-2xl mb-10 text-center text-green font-serif"></h1></div>
+      <section id="Flights">
+  <div>
+    <h1 className="text-2xl mb-10 text-center text-green font-serif">
+      Flights to Morocco
+    </h1>
+  </div>
+
+  <div className="relative p-8 max-w-4xl mx-auto bg-white">
+    {/* Vertical line for desktop */}
+    <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-0.5 bg-green"></div>
+
+    {/* Horizontal line for mobile */}
+<div className="block md:hidden absolute top-[55%] left-1/2 transform -translate-x-1/2 w-[80%] h-0.5 bg-green"></div>
+
+
+    <div className="grid md:grid-cols-2 gap-8">
+      {/* Airlines - left side */}
+      <div className="md:text-right">
+        <h2 className="text-lg mb-3 text-green font-semibold">Airlines</h2>
+        <ul className="space-y-2">
+          {airlines.map((airline, idx) => (
+            <li key={idx} className="text-green">
+              <a
+                href={airline.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-gray-500 transition-colors"
+              >
+                {airline.name}
+              </a>
+              <span className="text-sm text-gray-500"> - {airline.details}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Booking Sites - right side */}
+      <div className="md:text-left">
+              <div><h1 className="text-2xl mb-10 text-center text-green font-serif"></h1></div>
+
+        <h2 className="text-lg mb-3 text-green font-semibold">Booking Websites</h2>
+        <ul className="space-y-2">
+          {bookingSites.map((site, idx) => (
+            <li key={idx}>
+              <a
+                href={site.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-green underline hover:text-gray-500 transition-colors"
+              >
+                {site.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
-<div className="relative p-8 max-w-4xl mx-auto bg-white">
-  {/* Central vertical line */}
-  <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-0.5 bg-green"></div>
 
-  <div className="grid md:grid-cols-2 gap-8">
-    {/* Airlines - left side */}
-    <div className="md:text-right">
-      <h2 className="text-lg mb-3 text-green font-semibold">Airlines</h2>
-      <ul className="space-y-2">
-        {airlines.map((airline, idx) => (
-          <li key={idx} className="text-green">
-            <a
-              href={airline.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-gray-500 transition-colors"
-            >
-              {airline.name}
-            </a>
-            <span className="text-sm text-gray-500"> - {airline.details}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    {/* Booking Sites - right side */}
-    <div className="md:text-left">
-      <h2 className="text-lg mb-3 text-green font-semibold">Booking Websites</h2>
-      <ul className="space-y-2">
-        {bookingSites.map((site, idx) => (
-          <li key={idx}>
-            <a
-              href={site.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-green underline hover:text-gray-500 transition-colors"
-            >
-              {site.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-      
-    </div>
-  </div>
-  
-  </div>
    <div><h1 className="text-2xl mb-10 text-center text-green font-serif"></h1></div>
 
       {/* RSVP Section */}
@@ -714,7 +746,6 @@ const airports = [
       <footer className="bg-white py-12 border-t border-gray-200">
         <div className="responsive-container text-center">
           <div className="mb-6">
-            <Heart className="w-8 h-8 text-rose-600 mx-auto mb-4" />
             <h3 className="text-2xl font-serif text-rose-600">Inaya & Reuben</h3>
             <p className="text-gray-600">April 11th, 2026</p>
           </div>

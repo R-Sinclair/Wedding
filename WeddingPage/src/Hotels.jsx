@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Heart, ExternalLink, MapPin, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Heart, ExternalLink, MapPin, Star, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 
 function Hotels() {
   const [currentImageIndexes, setCurrentImageIndexes] = useState({});
-
+  const [isOpen, setIsOpen] = useState(false);
   const hotels = [
   {
   name: 'Sumahan suites & spa',
@@ -304,24 +304,39 @@ font-family: 'Cormorant Garamond, serif';
       `}</style>
 
       {/* Navigation */}
-      <nav className="fixed-nav" style={{ backgroundColor: "rgba(255, 255, 255, 0.9)" }}>
-        <div className="responsive-container">
-          <div className="flex justify-between items-center py-4">
-            <div className="text-2xl font-serif text-green">
-           
-              Inaya & Reuben
-            </div>
+      <nav className="fixed-nav bg-white">
+      <div className="responsive-container">
+        <div className="flex justify-between items-center py-4">
+          <div className="text-2xl font-serif text-green">Inaya & Reuben</div>
 
-            <div className="absolute left-1/2 transform -translate-x-1/2">
-              <Link to="/" className="text-green hover:text-gray transition-colors font-medium">
-                Home
-              </Link>
-            </div>
+          {/* Mobile menu button */}
+          <button 
+            className="md:hidden text-green"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
+          </button>
 
-            <div className="hidden md:flex space-x-8"></div>
+          {/* Links */}
+          <div className="hidden md:flex space-x-8">
+            <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
           </div>
         </div>
-      </nav>
+
+        {/* Mobile dropdown */}
+        {isOpen && (
+          <div className="flex flex-col space-y-4 mt-2 md:hidden">
+            <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+          </div>
+        )}
+      </div>
+    </nav>
 
       {/* Page Title */}
          <div><h1 className="text-3xl mb-12 text-center text-green font-serif"></h1></div>

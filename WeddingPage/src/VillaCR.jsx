@@ -1,14 +1,14 @@
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import React, { useRef } from "react";
-import { Heart } from "lucide-react"; // ✅ add this import for Heart icon
+import React, {useState, useRef } from "react";
+import { Menu, X } from "lucide-react"; // ✅ add this import for Heart icon
 
 function VillaCR() {
   const usernameRef = useRef();
   const passwordRef = useRef();
   const navigate = useNavigate();
-
+const [isOpen, setIsOpen] = useState(false); 
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -29,35 +29,40 @@ function VillaCR() {
   return (
     <div>
       {/* Navigation */}
-     <nav
-  className="fixed-nav"
-  style={{ backgroundColor: "rgba(255, 255, 255, 0.9)" }}
->
-  <div className="responsive-container">
-    <div className="flex justify-between items-center py-4">
-      {/* Left side */}
-      <div className="text-2xl font-serif text-green">
-        <div className="inline w-6 h-6 mr-2" />
-        Inaya & Reuben
-      </div>
-
-      {/* Center (Home link) */}
-      <div className="absolute left-1/2 transform -translate-x-1/2">
-        <Link
-          to="/"
-          className="text-gray-700 hover:text-rose-600 transition-colors"
-        >
-          Home
-        </Link>
-      </div>
-
-      {/* Right side (empty for now, can add more links) */}
-      <div className="hidden md:flex space-x-8 mobile-nav-hidden">
-        {/* Example for later: <Link to="/VillaCR" className="text-gray-700 hover:text-rose-600 transition-colors">Villas</Link> */}
-      </div>
-    </div>
-  </div>
-</nav>
+     <nav className="fixed-nav bg-white">
+          <div className="responsive-container">
+            <div className="flex justify-between items-center py-4">
+              <div className="text-2xl font-serif text-green">Inaya & Reuben</div>
+    
+              {/* Mobile menu button */}
+              <button 
+                className="md:hidden text-green"
+                onClick={() => setIsOpen(!isOpen)}
+              >
+                {isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
+              </button>
+    
+              {/* Links */}
+              <div className="hidden md:flex space-x-8">
+                <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+                <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+                <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+                <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+              </div>
+            </div>
+    
+            {/* Mobile dropdown */}
+            {isOpen && (
+              <div className="flex flex-col space-y-4 mt-2 md:hidden">
+                <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+                <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+                <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+                <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+              </div>
+            )}
+          </div>
+        </nav>
+    
 
 
       {/* Login Form */}

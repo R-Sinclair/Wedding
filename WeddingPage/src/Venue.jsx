@@ -5,8 +5,9 @@ import {
   Bed, 
   Bath, 
   ChefHat,
-  Car,
+  Car, Menu,X
 } from "lucide-react";
+import { Link } from 'react-router-dom';
 import A from './main/1.jpeg';
 import B from './main/2.jpeg'
 import C from './main/3.jpeg';
@@ -31,6 +32,7 @@ function Venue() {
   const address = "Palais Freedom, Marrakech, Morocco";
   const mapRef = useRef(null);
   const [error, setError] = useState(null);
+    const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     // If maps already loaded, just init
@@ -171,37 +173,41 @@ function Venue() {
       `}</style>
 
       {/* Navigation */}
-      <nav 
-        className="fixed-nav" 
-        style={{ backgroundColor: "rgba(255, 255, 255, 0.9)" }} 
-      > 
-        <div className="responsive-container"> 
-          <div className="flex justify-between items-center py-4"> 
-            <div className="text-2xl font-serif text-rose-600"> 
-              Inaya & Reuben 
-            </div> 
-   
-            <div className="absolute left-1/2 transform -translate-x-1/2"> 
-              <a 
-                href="/" 
-                className="text-gray-700 hover:text-rose-600 transition-colors text-lg"
-              > 
-                Home 
-              </a> 
-            </div> 
+      <nav className="fixed-nav bg-white">
+      <div className="responsive-container">
+        <div className="flex justify-between items-center py-4">
+          <div className="text-2xl font-serif text-green">Inaya & Reuben</div>
 
-            <div className="hidden md:flex space-x-8 mobile-nav-hidden"> 
-              <a 
-                href="#Accommodation" 
-                className="text-gray-700 hover:text-rose-600 transition-colors text-lg"
-              >
-                More Information
-              </a>
-            </div>
-          </div> 
-        </div> 
-      </nav>
+          {/* Mobile menu button */}
+          <button 
+            className="md:hidden text-green"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
+          </button>
 
+          {/* Links */}
+          <div className="hidden md:flex space-x-8">
+            <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+            <a href="#Accommodation" className="text-green hover:text-gray-500">More Information</a>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+          </div>
+        </div>
+
+        {/* Mobile dropdown */}
+        {isOpen && (
+          <div className="flex flex-col space-y-4 mt-2 md:hidden">
+            <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+            <a href="#Accommodation" className="text-green hover:text-gray-500">More Information</a>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+          </div>
+        )}
+      </div>
+    </nav>
       {/* Hero Section */}
       <section className="pt-24 pb-12">
         <div className="responsive-container">
@@ -246,7 +252,7 @@ function Venue() {
             <div className="card mb-12">
               <h2 className="text-3xl font-serif text-rose-600 mb-6">About This Villa</h2>
               <p className="text-gray-700 text-lg leading-relaxed mb-6">
-                LJust 30–35 minutes from Marrakech City Centre, the villa
+                Just 30–35 minutes from Marrakech City Centre, the villa
                  is conveniently located only 10–15 minutes from Villas 
                  3 and 4, and right next door to Villa 2. This is where our main events will take place.
               </p>

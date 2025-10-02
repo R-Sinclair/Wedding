@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
@@ -25,9 +26,10 @@ import services1.UserService;
 
 
 @RestController
+@CrossOrigin(
+	    origins = {"https://yourinvited.info", "https://www.yourinvited.info"})
 @RequestMapping("/Wedding")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
-public class UserController {
+public class UserController {	
     @Autowired
 	UserService userService;
     @Autowired
@@ -37,6 +39,7 @@ public class UserController {
 
 
     // Get All Users
+    @Bean
     @GetMapping("/AllUsers")
     public List<UserTable> getUsers() {
         return userService.getUsers();

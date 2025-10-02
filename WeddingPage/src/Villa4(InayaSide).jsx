@@ -17,7 +17,9 @@ import N from './Villa4/14.jpeg'
 import O from './Villa4/15.jpeg';
 import P from './Villa4/16.jpeg'
 
-import { 
+import {
+  Menu,
+   X,
   Heart, 
   MapPin, 
   Users, 
@@ -32,6 +34,8 @@ import {
 } from "lucide-react";
 
 function Villa4() {
+    const [isOpen, setIsOpen] = useState(false);
+
   const villaImages = [
      A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P// Villa exterior
   ]
@@ -176,36 +180,41 @@ function Villa4() {
       `}</style>
 
       {/* Navigation */}
-      <nav 
-        className="fixed-nav" 
-        style={{ backgroundColor: "rgba(255, 255, 255, 0.9)" }} 
-      > 
-        <div className="responsive-container"> 
-          <div className="flex justify-between items-center py-4"> 
-            {/* Left side */} 
-            <div className="text-2xl font-serif text-rose-600"> 
-              Inaya & Reuben
-            </div> 
-   
-            {/* Center (Home link) */} 
-            <div className="absolute left-1/2 transform -translate-x-1/2"> 
-              <Link 
-                              to="/" 
-                              className="text-gray-700 hover:text-gray-600 transition-colors font-medium text-lg"
-                            > 
-                              Home 
-                            </Link> 
-            </div> 
-   
-            {/* Right side */} 
-            <div className="hidden md:flex space-x-8 mobile-nav-hidden"> 
-              <a href="#Accommodation" className="text-gray-700 hover:text-gray-600 transition-colors text-lg">
-                Accommodation
-              </a>
-            </div> 
-          </div> 
-        </div> 
-      </nav>
+       <nav className="fixed-nav bg-white">
+      <div className="responsive-container">
+        <div className="flex justify-between items-center py-4">
+          <div className="text-2xl font-serif text-green">Inaya & Reuben</div>
+
+          {/* Mobile menu button */}
+          <button 
+            className="md:hidden text-green"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
+          </button>
+
+          {/* Links */}
+          <div className="hidden md:flex space-x-8">
+           <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+            <a href="#Accommodation" className="text-green hover:text-gray-500">More Information</a>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+          </div>
+        </div>
+
+        {/* Mobile dropdown */}
+        {isOpen && (
+          <div className="flex flex-col space-y-4 mt-2 md:hidden">
+            <Link to="/" className="text-green hover:text-gray-500">Home</Link>
+            <a href="#Accommodation" className="text-green hover:text-gray-500">More Information</a>
+            <Link to="/Venue" className="text-green hover:text-gray-500">Venue</Link>
+            <Link to="/VillaCR" className="text-green hover:text-gray-500">Villas</Link>
+            <Link to="/Hotels" className="text-green hover:text-gray-500">Hotels</Link>
+          </div>
+        )}
+      </div>
+    </nav>
 
       {/* Hero Section */}
       <section className="pt-24 pb-12 bg-gradient-rose">
@@ -224,7 +233,9 @@ function Villa4() {
             </p>
             <div className="flex items-center justify-center mt-4 text-gray-600">
               <MapPin className="w-5 h-5 mr-2 text-rose-500" />
-              <span>25 minutes from Marrakech City Centre</span>
+              <a href="https://maps.app.goo.gl/uk6L9Ckm141eKGAW7" className="text-green hover:text-gray-500 transition-colors text-lg              ">
+                Location - <u>Villa Loubna</u>
+                </a>
             </div>
           </div>
         </div>
